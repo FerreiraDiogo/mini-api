@@ -1,11 +1,10 @@
 package pro.sinatra.mini.infrastructure.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pro.sinatra.mini.domain.entity.Pedido;
-import pro.sinatra.mini.application.service.PedidoService;
+import pro.sinatra.mini.application.service.PedidoServiceImpl;
 import pro.sinatra.mini.infrastructure.dto.PedidoDTO;
 
 import java.util.List;
@@ -15,7 +14,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PedidoController {
 
-    private final PedidoService pedidoService;
+    private final PedidoServiceImpl pedidoService;
 
     @GetMapping
     public ResponseEntity<List<Pedido>> findAll() {
