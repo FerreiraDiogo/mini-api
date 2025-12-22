@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pro.sinatra.mini.domain.entity.Pedido;
 import pro.sinatra.mini.application.service.PedidoService;
+import pro.sinatra.mini.infrastructure.dto.PedidoDTO;
 
 import java.util.List;
 
@@ -22,12 +23,12 @@ public class PedidoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Pedido> findById(@PathVariable Long id) {
+    public ResponseEntity<PedidoDTO> findById(@PathVariable Long id) {
         return pedidoService.findById(id);
     }
 
     @PostMapping
-    public ResponseEntity<Pedido> save(@RequestBody Pedido pedido) {
+    public ResponseEntity<PedidoDTO> save(@RequestBody PedidoDTO pedido) {
         return pedidoService.save(pedido);
     }
 
