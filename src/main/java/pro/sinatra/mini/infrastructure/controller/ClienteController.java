@@ -28,7 +28,7 @@ public class ClienteController {
     }
 
     @PostMapping
-    public ResponseEntity<ClienteDTO> save(@RequestBody Cliente cliente) {
+    public ResponseEntity<ClienteDTO> save(@RequestBody ClienteDTO cliente) {
         return clienteService.save(cliente);
     }
 
