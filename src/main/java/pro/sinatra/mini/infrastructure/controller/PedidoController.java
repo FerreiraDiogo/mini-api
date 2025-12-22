@@ -1,9 +1,9 @@
-package pro.sinatra.mini.controller;
+package pro.sinatra.mini.infrastructure.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import pro.sinatra.mini.entity.Pedido;
-import pro.sinatra.mini.service.PedidoService;
+import pro.sinatra.mini.domain.entity.Pedido;
+import pro.sinatra.mini.application.service.PedidoService;
 
 import java.util.List;
 

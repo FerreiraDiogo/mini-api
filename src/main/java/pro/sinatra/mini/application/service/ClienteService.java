@@ -1,9 +1,9 @@
-package pro.sinatra.mini.service;
+package pro.sinatra.mini.application.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import pro.sinatra.mini.entity.Cliente;
-import pro.sinatra.mini.repository.ClienteRepository;
+import pro.sinatra.mini.domain.entity.Cliente;
+import pro.sinatra.mini.infrastructure.repository.ClienteRepository;
 
 import java.util.List;
 

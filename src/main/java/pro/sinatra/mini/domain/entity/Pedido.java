@@ -1,4 +1,4 @@
-package pro.sinatra.mini.entity;
+package pro.sinatra.mini.domain.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

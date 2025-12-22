@@ -1,9 +1,9 @@
-package pro.sinatra.mini.controller;
+package pro.sinatra.mini.infrastructure.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import pro.sinatra.mini.entity.Loja;
-import pro.sinatra.mini.service.LojaService;
+import pro.sinatra.mini.domain.entity.Loja;
+import pro.sinatra.mini.application.service.LojaService;
 
 import java.util.List;
 
