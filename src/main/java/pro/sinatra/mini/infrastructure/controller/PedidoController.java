@@ -17,7 +17,7 @@ public class PedidoController {
     private final PedidoServiceImpl pedidoService;
 
     @GetMapping
-    public ResponseEntity<List<Pedido>> findAll() {
+    public ResponseEntity<List<PedidoDTO>> findAll() {
         return pedidoService.findAll();
     }
 
