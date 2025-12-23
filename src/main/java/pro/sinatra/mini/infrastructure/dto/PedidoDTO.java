@@ -19,6 +19,6 @@ public record PedidoDTO(
          String metodoPagamento,
          Loja loja,
          Cliente cliente,
-         List<ItemPedido> itens
+         List<ItemPedidoDTO> itens
 ) {
 }
