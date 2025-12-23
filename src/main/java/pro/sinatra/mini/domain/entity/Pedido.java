@@ -1,5 +1,6 @@
 package pro.sinatra.mini.domain.entity;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -31,7 +32,7 @@ public class Pedido {
     @JoinColumn(name = "cliente_id")
     private Cliente cliente;
 
-    @OneToMany(mappedBy = "pedido")
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "pedido")
     private List<ItemPedido> itens;
 
     // Getters and Setters
