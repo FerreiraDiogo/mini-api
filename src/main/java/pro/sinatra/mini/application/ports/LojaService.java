@@ -1,8 +1,7 @@
 package pro.sinatra.mini.application.ports;
 
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import pro.sinatra.mini.infrastructure.dto.LojaDTO;
+import pro.sinatra.mini.application.dto.LojaDTO;
 
 import java.util.List;
 
@@ -10,11 +9,11 @@ import java.util.List;
 public interface LojaService {
 
 
-     ResponseEntity<List<LojaDTO>> findAll();
+     List<LojaDTO> findAll();
 
-     ResponseEntity<LojaDTO> findById(Long id);
+     LojaDTO findById(Long id);
 
-     ResponseEntity<LojaDTO> save(LojaDTO loja);
+     LojaDTO save(LojaDTO loja);
 
      void deleteById(Long id);
 }
