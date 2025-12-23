@@ -1,7 +1,10 @@
 package pro.sinatra.mini.application.dto;
 
+import java.math.BigDecimal;
+import java.time.Instant;
+
 public record DiaMenorVendaDTO(
-        String data,
-        Double valorVenda
+        Instant data,
+        BigDecimal valorVenda
 ) {
 }

@@ -1,7 +1,10 @@
 package pro.sinatra.mini.infrastructure.response;
 
+import java.math.BigDecimal;
+import java.time.Instant;
+
 public record DiaMenorVendaResponse(
-        String data,
-        Double valorVenda
+        Instant data,
+        BigDecimal valorVenda
 ) {
 }
