@@ -2,19 +2,17 @@ package pro.sinatra.mini.application.mapper;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import pro.sinatra.mini.domain.entity.ItemPedido;
-import pro.sinatra.mini.domain.entity.Pedido;
-import pro.sinatra.mini.infrastructure.dto.ItemPedidoDTO;
-import pro.sinatra.mini.infrastructure.dto.PedidoDTO;
-
-import java.util.List;
+import pro.sinatra.mini.application.dto.ItemPedidoDTO;
+import pro.sinatra.mini.application.dto.PedidoDTO;
+import pro.sinatra.mini.infrastructure.repository.entity.ItemPedidoEntity;
+import pro.sinatra.mini.infrastructure.repository.entity.PedidoEntity;
 
 @Mapper(componentModel = "spring")
 public interface PedidoMapper {
 
-    PedidoDTO toPedidoDto(Pedido pedido);
-    Pedido toPedido(PedidoDTO pedidoDTO);
+    PedidoDTO toPedidoDto(PedidoEntity pedido);
+    PedidoEntity toPedido(PedidoDTO pedidoDTO);
 
     @Mapping(target = "pedido", ignore = true)
-    ItemPedidoDTO toItemPedidoDto(ItemPedido itemPedido);
+    ItemPedidoDTO toItemPedidoDto(ItemPedidoEntity itemPedido);
 }
