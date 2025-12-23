@@ -1,4 +1,4 @@
-package pro.sinatra.mini.infrastructure.dto;
+package pro.sinatra.mini.application.dto;
 
 import java.time.LocalDate;
 

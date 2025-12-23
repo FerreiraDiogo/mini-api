@@ -1,10 +1,6 @@
-package pro.sinatra.mini.infrastructure.dto;
+package pro.sinatra.mini.application.dto;
 
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 import pro.sinatra.mini.domain.entity.Cliente;
-import pro.sinatra.mini.domain.entity.ItemPedido;
 import pro.sinatra.mini.domain.entity.Loja;
 
 import java.math.BigDecimal;
