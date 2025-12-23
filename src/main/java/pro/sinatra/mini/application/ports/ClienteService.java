@@ -1,10 +1,12 @@
 package pro.sinatra.mini.application.ports;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
 import pro.sinatra.mini.infrastructure.dto.ClienteDTO;
 
 import java.util.List;
 
+@Service
 public interface ClienteService {
 
      ResponseEntity<List<ClienteDTO>> findAll();
