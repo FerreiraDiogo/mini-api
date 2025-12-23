@@ -1,5 +1,8 @@
 package pro.sinatra.mini.application.service;
 
+import com.opencsv.CSVWriter;
+import com.opencsv.bean.StatefulBeanToCsv;
+import com.opencsv.bean.StatefulBeanToCsvBuilder;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import pro.sinatra.mini.application.dto.DiaMenorVendaDTO;
@@ -10,6 +13,7 @@ import pro.sinatra.mini.application.dto.TotalDiarioDTO;
 import pro.sinatra.mini.application.ports.RelatorioService;
 import pro.sinatra.mini.infrastructure.repository.PedidoRepository;
 
+import java.io.PrintWriter;
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.Duration;
@@ -107,5 +111,21 @@ public class RelatorioServiceImpl implements RelatorioService {
         }
 
         return new MediaVendaSemanalDTO(vendasAgrupadasPorSemana);
+    }
+
+    @Override
+    public void obtemRelatorioVendas(FiltroRelatorioDTO filtroRelatorioRequest, PrintWriter writer) throws Exception {
+        var inicioPeriodo = LocalDateTime.ofInstant(filtroRelatorioRequest.inicioPeriodo(),
+                filtroRelatorioRequest.fusoHorario());
+        var fimPeriodo = LocalDateTime.ofInstant(filtroRelatorioRequest.fimPeriodo(),
+                filtroRelatorioRequest.fusoHorario());
+        var totaisDiarios = pedidoRepository.findDailyTotalsByLojaBetween(
+                filtroRelatorioRequest.nomeLoja(), inicioPeriodo, fimPeriodo);
+
+            StatefulBeanToCsv<TotalDiarioDTO> beanToCsv = new StatefulBeanToCsvBuilder<TotalDiarioDTO>(writer)
+                    .withQuotechar('\"')
+                    .withSeparator(CSVWriter.DEFAULT_SEPARATOR).build();
+            beanToCsv.write(totaisDiarios);
+
     }
 }
