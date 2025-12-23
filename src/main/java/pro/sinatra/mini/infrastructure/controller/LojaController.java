@@ -2,9 +2,17 @@ package pro.sinatra.mini.infrastructure.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import pro.sinatra.mini.application.service.LojaServiceImpl;
-import pro.sinatra.mini.infrastructure.dto.LojaDTO;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import pro.sinatra.mini.application.dto.LojaDTO;
+import pro.sinatra.mini.application.ports.LojaService;
+import pro.sinatra.mini.infrastructure.mapper.InfraLojaMapper;
+import pro.sinatra.mini.infrastructure.response.LojaResponse;
 
 import java.util.List;
 
@@ -13,21 +21,22 @@ import java.util.List;
 @RequiredArgsConstructor
 public class LojaController {
 
-    private final LojaServiceImpl lojaService;
+    private final LojaService lojaService;
+    private final InfraLojaMapper lojaMapper;
 
     @GetMapping
-    public ResponseEntity<List<LojaDTO>> findAll() {
-        return lojaService.findAll();
+    public ResponseEntity<List<LojaResponse>> findAll() {
+        return ResponseEntity.ok(lojaService.findAll().stream().map(lojaMapper::toLojaResponse).toList());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<LojaDTO> findById(@PathVariable Long id) {
-        return lojaService.findById(id);
+    public ResponseEntity<LojaResponse> findById(@PathVariable Long id) {
+        return ResponseEntity.ok(lojaMapper.toLojaResponse(lojaService.findById(id)));
     }
 
     @PostMapping
-    public ResponseEntity<LojaDTO> save(@RequestBody LojaDTO loja) {
-        return lojaService.save(loja);
+    public ResponseEntity<LojaResponse> save(@RequestBody LojaDTO loja) {
+        return ResponseEntity.ok(lojaMapper.toLojaResponse(lojaService.save(loja)));
     }
 
     @DeleteMapping("/{id}")
