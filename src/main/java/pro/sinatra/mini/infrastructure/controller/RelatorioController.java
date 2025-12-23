@@ -1,5 +1,6 @@
 package pro.sinatra.mini.infrastructure.controller;
 
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +12,8 @@ import pro.sinatra.mini.infrastructure.request.FiltroRelatorioRequest;
 import pro.sinatra.mini.infrastructure.response.DiaMenorVendaResponse;
 import pro.sinatra.mini.infrastructure.response.IntervaloResponse;
 import pro.sinatra.mini.infrastructure.response.MediaVendaSemanalResponse;
+
+import java.io.PrintWriter;
 
 @RestController
 @RequestMapping("/relatorios")
@@ -38,6 +41,19 @@ public class RelatorioController {
     public ResponseEntity<MediaVendaSemanalResponse> calculaMediaVendasPorDiaDaSemana( FiltroRelatorioRequest request) {
         var response = mapper.toMediaVendaSemanalResponse(relatorioService.calculaMediaVendasPorDiaDaSemana(mapper.toFiltroRelatorioDTO(request)));
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/vendas/csv")
+    public void obtemRelatorioVendas(HttpServletResponse response, FiltroRelatorioRequest request)  {
+        response.setContentType("text/csv");
+        String headerValue = "attachment; filename=vendas.csv";
+        response.setHeader("Content-Disposition", headerValue);
+
+        try (PrintWriter writer = response.getWriter()){
+            relatorioService.obtemRelatorioVendas(mapper.toFiltroRelatorioDTO(request), writer);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }
