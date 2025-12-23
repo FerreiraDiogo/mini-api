@@ -10,6 +10,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -21,7 +22,7 @@ public class Pedido {
     private Long id;
     private LocalDateTime dataPedido;
     private String status;
-    private double total;
+    private BigDecimal total;
     private String metodoPagamento;
 
     @ManyToOne
