@@ -4,12 +4,23 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import lombok.Data;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
 
 @Entity
-@Data
+@Table(name = "loja", indexes = {
+        @Index(name = "idx_loja_nome", columnList = "nome")
+})
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
 public class Loja {
 
     @Id
