@@ -1,6 +1,7 @@
 package pro.sinatra.mini.application.ports;
 
 import org.springframework.stereotype.Service;
+import pro.sinatra.mini.application.dto.PedidoDTO;
 import pro.sinatra.mini.domain.model.Pedido;
 import pro.sinatra.mini.application.dto.PaginationRequest;
 import pro.sinatra.mini.application.dto.PaginationResult;
@@ -14,7 +15,7 @@ public interface PedidoService {
 
     Optional<Pedido> findById(Long id);
 
-    Pedido save(Pedido pedido);
+    Pedido save(PedidoDTO pedido);
 
     void deleteById(Long id);
 }

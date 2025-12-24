@@ -75,7 +75,7 @@ public class PedidoController {
             description = "Recebe os dados do pedido no corpo da requisição e retorna o pedido criado com ID.")
     @ApiResponse(responseCode = "200", description = "Pedido criado com sucesso", useReturnTypeSchema = true)
     public ResponseEntity<PedidoResponse> save(@RequestBody PedidoRequest request) {
-        return ResponseEntity.ok(pedidoMapper.toPedidoResponse(pedidoService.save(pedidoMapper.toPedidoDto(request))));
+        return ResponseEntity.ok(pedidoMapper.toPedidoResponse(pedidoService.save(pedidoMapper.toPedidoDTO(request))));
     }
 
     @DeleteMapping("/{id}")
