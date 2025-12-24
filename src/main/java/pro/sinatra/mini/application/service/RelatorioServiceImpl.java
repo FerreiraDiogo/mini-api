@@ -10,15 +10,15 @@ import pro.sinatra.mini.application.dto.FiltroRelatorioDTO;
 import pro.sinatra.mini.application.dto.IntervaloDTO;
 import pro.sinatra.mini.application.dto.MediaVendaSemanalDTO;
 import pro.sinatra.mini.application.dto.TotalDiarioDTO;
+import pro.sinatra.mini.application.exception.NenhumaVendaNoPeriodoException;
 import pro.sinatra.mini.application.ports.RelatorioService;
-import pro.sinatra.mini.infrastructure.repository.JPAPedidoRepository;
+import pro.sinatra.mini.application.ports.repository.PedidoRepositorioPort;
 
 import java.io.PrintWriter;
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
@@ -28,26 +28,33 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
+import static java.math.BigDecimal.ONE;
+
 @Service
 @RequiredArgsConstructor
 public class RelatorioServiceImpl implements RelatorioService {
 
-    private final JPAPedidoRepository JPAPedidoRepository;
+    public static final String MENSAGEM_NENHUMA_VENDA = "Nenhuma venda encontrada no período informado.";
+    private final PedidoRepositorioPort pedidoRepository;
 
     @Override
     public IntervaloDTO buscarIntervaloSemVendas(FiltroRelatorioDTO.SemFusoHorario filtro) {
-        var inicioPeriodo = LocalDateTime.ofInstant(filtro.inicioPeriodo(),
-                ZoneId.systemDefault());
-        var fimPeriodo = LocalDateTime.ofInstant(filtro.fimPeriodo(),
-                ZoneId.systemDefault());
-        var vendasDoPeriodo = JPAPedidoRepository.buscaVendasDoIntervaloPorLoja(filtro.nomeLoja(),inicioPeriodo, fimPeriodo );
+        var inicioPeriodo = filtro.obtemDataSemFusoHorario(filtro.inicioPeriodo());
+        var fimPeriodo = filtro.obtemDataSemFusoHorario(filtro.fimPeriodo());
+        var datasDasVendas = pedidoRepository.buscaVendasDoIntervaloPorLoja(filtro.nomeLoja(),inicioPeriodo, fimPeriodo );
 
-        //TODO: lancar excecao se nao houver vendas no periodo
+       if(datasDasVendas.isEmpty()){
+           throw new NenhumaVendaNoPeriodoException(MENSAGEM_NENHUMA_VENDA);
+       }
 
-        List<LocalDateTime> datas = new ArrayList<>(vendasDoPeriodo);
+       if(datasDasVendas.size() == ONE.intValue()) {
+           return new IntervaloDTO(datasDasVendas.get(0).toInstant(ZoneOffset.UTC),
+                   fimPeriodo.toInstant(ZoneOffset.UTC));
+       }
+
+        List<LocalDateTime> datas = new ArrayList<>(datasDasVendas);
         datas.add(inicioPeriodo);
         datas.add(fimPeriodo);
-
         datas.sort(Comparator.naturalOrder());
 
         LocalDateTime inicioPeriodoSemVendas = null;
@@ -66,47 +73,54 @@ public class RelatorioServiceImpl implements RelatorioService {
             }
         }
 
-
         return new IntervaloDTO(inicioPeriodoSemVendas.toInstant(ZoneOffset.UTC),
                 fimPeriodoSemVendas.toInstant(ZoneOffset.UTC));
     }
 
+
+
     @Override
-    public DiaMenorVendaDTO buscarDiaComMenosVenda(FiltroRelatorioDTO filtroRelatorioRequest) {
-        var inicioPeriodo = LocalDateTime.ofInstant(filtroRelatorioRequest.inicioPeriodo(),
-                filtroRelatorioRequest.fusoHorario());
-        var fimPeriodo = LocalDateTime.ofInstant(filtroRelatorioRequest.fimPeriodo(),
-                filtroRelatorioRequest.fusoHorario());
-        var pedidoOpt = JPAPedidoRepository.buscaDiaComMenorValorDeVendasPorLoja(
-                filtroRelatorioRequest.nomeLoja(), inicioPeriodo, fimPeriodo);
+    public DiaMenorVendaDTO buscarDiaComMenosVenda(FiltroRelatorioDTO filtro) {
+        var inicioPeriodo = filtro.obtemDataComFusoHorarioFornecido(filtro.inicioPeriodo());
+        var fimPeriodo = filtro.obtemDataComFusoHorarioFornecido(filtro.fimPeriodo());
+        var pedidoOpt = pedidoRepository.buscaDiaComMenorValorDeVendasPorLoja(
+                filtro.nomeLoja(), inicioPeriodo, fimPeriodo);
+
         if(pedidoOpt.isEmpty()){
-            throw new RuntimeException("Nenhuma venda encontrada no período informado.");
-            //TODO: lançar exceção personalizada caso não encontre vendas no período
+            throw new NenhumaVendaNoPeriodoException(MENSAGEM_NENHUMA_VENDA);
         }
+
         return pedidoOpt.map(p ->
-                new DiaMenorVendaDTO(p.getDataPedido().toInstant(ZoneOffset.UTC)
-                        , p.getTotal())).get() ;
+                new DiaMenorVendaDTO(p.getDataPedido().toInstant(ZoneOffset.UTC),
+                        p.getTotal())).get() ;
     }
 
-    @Override
-    public MediaVendaSemanalDTO calculaMediaVendasPorDiaDaSemana(FiltroRelatorioDTO filtroRelatorioRequest) {
 
-        var inicioPeriodo = LocalDateTime.ofInstant(filtroRelatorioRequest.inicioPeriodo(),
-                filtroRelatorioRequest.fusoHorario());
-        var fimPeriodo = LocalDateTime.ofInstant(filtroRelatorioRequest.fimPeriodo(),
-                filtroRelatorioRequest.fusoHorario());
-        var totaisDiarios = JPAPedidoRepository.findDailyTotalsByLojaBetween(
-                filtroRelatorioRequest.nomeLoja(), inicioPeriodo, fimPeriodo);
+
+    @Override
+    public MediaVendaSemanalDTO calculaMediaVendasPorDiaDaSemana(FiltroRelatorioDTO filtro) {
+
+        var inicioPeriodo = filtro.obtemDataComFusoHorarioFornecido(filtro.inicioPeriodo());
+        var fimPeriodo = filtro.obtemDataComFusoHorarioFornecido(filtro.fimPeriodo());
+        var totaisDiarios = pedidoRepository.buscaTotalDiarioPorLojaEPeriodo(
+                filtro.nomeLoja(), inicioPeriodo, fimPeriodo);
 
         if(totaisDiarios.isEmpty()){
-            throw new RuntimeException("Nenhuma venda encontrada no período informado.");
+            throw new NenhumaVendaNoPeriodoException(MENSAGEM_NENHUMA_VENDA);
         }
 
-        var diariosPorSemana = totaisDiarios.stream().collect(Collectors.groupingBy(td -> td.data().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))));
+        var diariosPorSemana = totaisDiarios
+                .stream()
+                .collect(Collectors.groupingBy(td -> td.data().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))));
+
         var listaDeDiariosPorSemana = diariosPorSemana.values().stream().toList();
+
         List<Map<String, BigDecimal>> vendasAgrupadasPorSemana = new ArrayList<>();
+
         for(List<TotalDiarioDTO> l : listaDeDiariosPorSemana){
-            var vendaConvertida = l.stream().collect(Collectors.toMap(t -> t.data().toLocalDate().toString() +"-"+ t.data().getDayOfWeek(), TotalDiarioDTO::total));
+            var vendaConvertida = l.stream()
+                    .collect(Collectors.toMap(TotalDiarioDTO::obtemDataFormatada, TotalDiarioDTO::total));
+
             vendasAgrupadasPorSemana.add(new TreeMap<>(vendaConvertida));
         }
 
@@ -114,13 +128,12 @@ public class RelatorioServiceImpl implements RelatorioService {
     }
 
     @Override
-    public void obtemRelatorioVendas(FiltroRelatorioDTO filtroRelatorioRequest, PrintWriter writer) throws Exception {
-        var inicioPeriodo = LocalDateTime.ofInstant(filtroRelatorioRequest.inicioPeriodo(),
-                filtroRelatorioRequest.fusoHorario());
-        var fimPeriodo = LocalDateTime.ofInstant(filtroRelatorioRequest.fimPeriodo(),
-                filtroRelatorioRequest.fusoHorario());
-        var totaisDiarios = JPAPedidoRepository.findDailyTotalsByLojaBetween(
-                filtroRelatorioRequest.nomeLoja(), inicioPeriodo, fimPeriodo);
+    public void obtemRelatorioVendas(FiltroRelatorioDTO filtro, PrintWriter writer) throws Exception {
+        var inicioPeriodo = filtro.obtemDataComFusoHorarioFornecido(filtro.inicioPeriodo());
+        var fimPeriodo = filtro.obtemDataComFusoHorarioFornecido(filtro.fimPeriodo());
+
+        var totaisDiarios = pedidoRepository.buscaTotalDiarioPorLojaEPeriodo(
+                filtro.nomeLoja(), inicioPeriodo, fimPeriodo);
 
             StatefulBeanToCsv<TotalDiarioDTO> beanToCsv = new StatefulBeanToCsvBuilder<TotalDiarioDTO>(writer)
                     .withQuotechar('\"')
