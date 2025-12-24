@@ -52,6 +52,6 @@ public class LojaRepositoryAdapter implements LojaRepositorioPort {
 
     @Override
     public void deleteById(Long id) {
-
+        lojaRepository.deleteById(id);
     }
 }

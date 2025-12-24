@@ -52,6 +52,6 @@ public class ClienteRepositoryAdapter implements ClienteRepositorioPort {
 
     @Override
     public void deleteById(Long id) {
-
+        clienteRepository.deleteById(id);
     }
 }

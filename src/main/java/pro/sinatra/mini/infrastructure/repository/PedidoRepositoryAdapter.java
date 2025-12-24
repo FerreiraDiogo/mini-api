@@ -55,7 +55,7 @@ public class PedidoRepositoryAdapter implements PedidoRepositorioPort {
 
     @Override
     public void deleteById(Long id) {
-
+        pedidoRepository.deleteById(id);
     }
 
     @Override
