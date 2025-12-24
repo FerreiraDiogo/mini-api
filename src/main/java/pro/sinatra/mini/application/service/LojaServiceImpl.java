@@ -2,34 +2,32 @@ package pro.sinatra.mini.application.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import pro.sinatra.mini.application.dto.LojaDTO;
-import pro.sinatra.mini.application.mapper.LojaMapper;
 import pro.sinatra.mini.application.ports.LojaService;
-import pro.sinatra.mini.infrastructure.repository.LojaRepository;
+import pro.sinatra.mini.application.ports.repository.LojaRepositorioPort;
+import pro.sinatra.mini.domain.model.Loja;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class LojaServiceImpl implements LojaService {
 
-    private final LojaRepository lojaRepository;
-    private final LojaMapper mapper;
+    private final LojaRepositorioPort lojaRepository;
 
     @Override
-    public List<LojaDTO> findAll() {
-        return lojaRepository.findAll().stream().map(mapper::toLojaDto).toList();
+    public List<Loja> findAll() {
+        return lojaRepository.findAll();
     }
 
     @Override
-    public LojaDTO findById(Long id) {
-        return mapper.toLojaDto(lojaRepository.findById(id).orElse(null));
+    public Optional<Loja> findById(Long id) {
+        return lojaRepository.findById(id);
     }
 
     @Override
-    public LojaDTO save(LojaDTO loja) {
-        var entidadeLoja = mapper.toLoja(loja);
-        return mapper.toLojaDto(lojaRepository.save(entidadeLoja));
+    public Loja save(Loja loja) {
+        return lojaRepository.save(loja);
     }
 
     @Override

@@ -1,18 +1,19 @@
 package pro.sinatra.mini.application.ports;
 
 import org.springframework.stereotype.Service;
-import pro.sinatra.mini.application.dto.ClienteDTO;
+import pro.sinatra.mini.domain.model.Cliente;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public interface ClienteService {
 
-     List<ClienteDTO> findAll();
+     List<Cliente> findAll();
 
-     ClienteDTO findById(Long id);
+    Optional<Cliente> findById(Long id);
 
-     ClienteDTO save(ClienteDTO cliente);
+    Cliente save(Cliente cliente);
 
      void deleteById(Long id);
 }

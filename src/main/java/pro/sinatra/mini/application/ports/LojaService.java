@@ -1,19 +1,20 @@
 package pro.sinatra.mini.application.ports;
 
 import org.springframework.stereotype.Service;
-import pro.sinatra.mini.application.dto.LojaDTO;
+import pro.sinatra.mini.domain.model.Loja;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public interface LojaService {
 
 
-     List<LojaDTO> findAll();
+     List<Loja> findAll();
 
-     LojaDTO findById(Long id);
+     Optional<Loja> findById(Long id);
 
-     LojaDTO save(LojaDTO loja);
+    Loja save(Loja loja);
 
      void deleteById(Long id);
 }

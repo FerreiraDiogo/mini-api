@@ -2,31 +2,29 @@ package pro.sinatra.mini.application.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import pro.sinatra.mini.application.dto.ClienteDTO;
-import pro.sinatra.mini.application.mapper.ClienteMapper;
 import pro.sinatra.mini.application.ports.ClienteService;
-import pro.sinatra.mini.infrastructure.repository.ClienteRepository;
+import pro.sinatra.mini.application.ports.repository.ClienteRepositorioPort;
+import pro.sinatra.mini.domain.model.Cliente;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class ClienteServiceImpl implements ClienteService {
 
-    private final ClienteRepository clienteRepository;
-    private final ClienteMapper mapper;
+    private final ClienteRepositorioPort clienteRepository;
 
-    public List<ClienteDTO> findAll() {
-        return clienteRepository.findAll().stream().map(mapper::toClienteDto).toList();
+    public List<Cliente> findAll() {
+        return clienteRepository.findAll();
     }
 
-    public ClienteDTO findById(Long id) {
-        return mapper.toClienteDto(clienteRepository.findById(id).orElse(null));
+    public Optional<Cliente> findById(Long id) {
+        return clienteRepository.findById(id);
     }
 
-    public ClienteDTO save(ClienteDTO cliente) {
-        var entidadeCliente = mapper.toCliente(cliente);
-        return mapper.toClienteDto(clienteRepository.save(entidadeCliente));
+    public Cliente save(Cliente cliente) {
+        return clienteRepository.save(cliente);
     }
 
     public void deleteById(Long id) {

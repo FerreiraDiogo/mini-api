@@ -2,34 +2,32 @@ package pro.sinatra.mini.application.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import pro.sinatra.mini.application.dto.PedidoDTO;
-import pro.sinatra.mini.application.mapper.PedidoMapper;
 import pro.sinatra.mini.application.ports.PedidoService;
-import pro.sinatra.mini.infrastructure.repository.PedidoRepository;
+import pro.sinatra.mini.application.ports.repository.PedidoRepositorioPort;
+import pro.sinatra.mini.domain.model.Pedido;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class PedidoServiceImpl implements PedidoService {
 
-    private final PedidoRepository pedidoRepository;
-    private final PedidoMapper mapper;
+    private final PedidoRepositorioPort pedidoRepository;
 
     @Override
-    public List<PedidoDTO> findAll() {
-        return pedidoRepository.findAll().stream().map(mapper::toPedidoDto).toList();
+    public List<Pedido> findAll() {
+        return pedidoRepository.findAll();
     }
 
     @Override
-    public PedidoDTO findById(Long id) {
-        return mapper.toPedidoDto(pedidoRepository.findById(id).orElse(null));
+    public Optional<Pedido> findById(Long id) {
+        return pedidoRepository.findById(id);
     }
 
     @Override
-    public PedidoDTO save(PedidoDTO pedido) {
-        var entidadePedido = mapper.toPedido(pedido);
-        return mapper.toPedidoDto(pedidoRepository.save(entidadePedido));
+    public Pedido save(Pedido pedido) {
+        return pedidoRepository.save(pedido);
     }
 
     @Override
