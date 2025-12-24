@@ -11,7 +11,7 @@ import pro.sinatra.mini.application.dto.IntervaloDTO;
 import pro.sinatra.mini.application.dto.MediaVendaSemanalDTO;
 import pro.sinatra.mini.application.dto.TotalDiarioDTO;
 import pro.sinatra.mini.application.ports.RelatorioService;
-import pro.sinatra.mini.infrastructure.repository.PedidoRepository;
+import pro.sinatra.mini.infrastructure.repository.JPAPedidoRepository;
 
 import java.io.PrintWriter;
 import java.math.BigDecimal;
@@ -32,7 +32,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class RelatorioServiceImpl implements RelatorioService {
 
-    private final PedidoRepository pedidoRepository;
+    private final JPAPedidoRepository JPAPedidoRepository;
 
     @Override
     public IntervaloDTO buscarIntervaloSemVendas(FiltroRelatorioDTO.SemFusoHorario filtro) {
@@ -40,7 +40,7 @@ public class RelatorioServiceImpl implements RelatorioService {
                 ZoneId.systemDefault());
         var fimPeriodo = LocalDateTime.ofInstant(filtro.fimPeriodo(),
                 ZoneId.systemDefault());
-        var vendasDoPeriodo = pedidoRepository.buscaVendasDoIntervaloPorLoja(filtro.nomeLoja(),inicioPeriodo, fimPeriodo );
+        var vendasDoPeriodo = JPAPedidoRepository.buscaVendasDoIntervaloPorLoja(filtro.nomeLoja(),inicioPeriodo, fimPeriodo );
 
         //TODO: lancar excecao se nao houver vendas no periodo
 
@@ -77,7 +77,7 @@ public class RelatorioServiceImpl implements RelatorioService {
                 filtroRelatorioRequest.fusoHorario());
         var fimPeriodo = LocalDateTime.ofInstant(filtroRelatorioRequest.fimPeriodo(),
                 filtroRelatorioRequest.fusoHorario());
-        var pedidoOpt = pedidoRepository.buscaDiaComMenorValorDeVendasPorLoja(
+        var pedidoOpt = JPAPedidoRepository.buscaDiaComMenorValorDeVendasPorLoja(
                 filtroRelatorioRequest.nomeLoja(), inicioPeriodo, fimPeriodo);
         if(pedidoOpt.isEmpty()){
             throw new RuntimeException("Nenhuma venda encontrada no período informado.");
@@ -95,7 +95,7 @@ public class RelatorioServiceImpl implements RelatorioService {
                 filtroRelatorioRequest.fusoHorario());
         var fimPeriodo = LocalDateTime.ofInstant(filtroRelatorioRequest.fimPeriodo(),
                 filtroRelatorioRequest.fusoHorario());
-        var totaisDiarios = pedidoRepository.findDailyTotalsByLojaBetween(
+        var totaisDiarios = JPAPedidoRepository.findDailyTotalsByLojaBetween(
                 filtroRelatorioRequest.nomeLoja(), inicioPeriodo, fimPeriodo);
 
         if(totaisDiarios.isEmpty()){
@@ -119,7 +119,7 @@ public class RelatorioServiceImpl implements RelatorioService {
                 filtroRelatorioRequest.fusoHorario());
         var fimPeriodo = LocalDateTime.ofInstant(filtroRelatorioRequest.fimPeriodo(),
                 filtroRelatorioRequest.fusoHorario());
-        var totaisDiarios = pedidoRepository.findDailyTotalsByLojaBetween(
+        var totaisDiarios = JPAPedidoRepository.findDailyTotalsByLojaBetween(
                 filtroRelatorioRequest.nomeLoja(), inicioPeriodo, fimPeriodo);
 
             StatefulBeanToCsv<TotalDiarioDTO> beanToCsv = new StatefulBeanToCsvBuilder<TotalDiarioDTO>(writer)

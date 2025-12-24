@@ -13,6 +13,5 @@ public interface RelatorioService {
     IntervaloDTO buscarIntervaloSemVendas(FiltroRelatorioDTO.SemFusoHorario filtro);
     DiaMenorVendaDTO buscarDiaComMenosVenda(FiltroRelatorioDTO filtroRelatorioRequest);
     MediaVendaSemanalDTO calculaMediaVendasPorDiaDaSemana(FiltroRelatorioDTO filtroRelatorioRequest);
-
     void obtemRelatorioVendas(FiltroRelatorioDTO filtroRelatorioRequest, PrintWriter writer) throws Exception;
 }
