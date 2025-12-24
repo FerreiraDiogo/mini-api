@@ -135,6 +135,10 @@ public class RelatorioServiceImpl implements RelatorioService {
         var totaisDiarios = pedidoRepository.buscaTotalDiarioPorLojaEPeriodo(
                 filtro.nomeLoja(), inicioPeriodo, fimPeriodo);
 
+        if(totaisDiarios.isEmpty()){
+            throw new NenhumaVendaNoPeriodoException(MENSAGEM_NENHUMA_VENDA);
+        }
+
             StatefulBeanToCsv<TotalDiarioDTO> beanToCsv = new StatefulBeanToCsvBuilder<TotalDiarioDTO>(writer)
                     .withQuotechar('\"')
                     .withSeparator(CSVWriter.DEFAULT_SEPARATOR).build();
