@@ -17,9 +17,9 @@ public record PedidoRequest(
          @Schema(description = "Método de pagamento", example = "PIX")
          String metodoPagamento,
          @Schema(description = "Loja onde o pedido foi realizado")
-         LojaRequest loja,
+         Long lojaId,
          @Schema(description = "Dados do cliente")
-         ClienteRequest cliente,
+         Long clienteId,
          @Schema(description = "Lista de itens do pedido")
          List<ItemPedidoRequest> itens
 ) {
