@@ -31,7 +31,6 @@ public class GlobalExceptionHandler {
         problem.setDetail(detail);
         problem.setProperty("timestamp", Instant.now().toString());
         problem.setProperty("path", request.getDescription(false));
-        problem.setProperty("exception", ex.getClass().getSimpleName());
 
         return problem;
     }
