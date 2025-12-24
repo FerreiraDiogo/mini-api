@@ -79,7 +79,7 @@ public class ClienteController {
             @ApiResponse(responseCode = "200", description = "Cliente criado com sucesso", useReturnTypeSchema = true)
     })
     public ResponseEntity<ClienteResponse> save(@RequestBody ClienteRequest request) {
-        return ResponseEntity.ok(mapper.toClienteResponse(clienteService.save(mapper.toCliente(request))));
+        return ResponseEntity.ok(mapper.toClienteResponse(clienteService.save(mapper.toClienteDTO(request))));
     }
 
     @DeleteMapping("/{id}")

@@ -9,6 +9,6 @@ public record ClienteRequest(
     @Schema(description = "E-mail do cliente", example = "joao@example.com")
     String email,
     @Schema(description = "Loja associada ao cliente")
-    LojaRequest loja
+    Long lojaId
 ) {
 }

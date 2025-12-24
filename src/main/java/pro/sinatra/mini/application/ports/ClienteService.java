@@ -1,6 +1,7 @@
 package pro.sinatra.mini.application.ports;
 
 import org.springframework.stereotype.Service;
+import pro.sinatra.mini.application.dto.ClienteDTO;
 import pro.sinatra.mini.domain.model.Cliente;
 import pro.sinatra.mini.application.dto.PaginationRequest;
 import pro.sinatra.mini.application.dto.PaginationResult;
@@ -14,7 +15,7 @@ public interface ClienteService {
 
     Optional<Cliente> findById(Long id);
 
-    Cliente save(Cliente cliente);
+    Cliente save(ClienteDTO cliente);
 
     void deleteById(Long id);
 }
