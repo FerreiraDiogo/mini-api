@@ -29,7 +29,7 @@ public interface JPAPedidoRepository extends JpaRepository<Pedido, Long> {
             "WHERE p.loja.nome = :nomeLoja AND p.dataPedido BETWEEN :start AND :end " +
             "GROUP BY  p.dataPedido " +
             "ORDER BY  p.dataPedido ASC")
-    List<TotalDiarioDTO> findDailyTotalsByLojaBetween(@Param("nomeLoja") String nomeLoja,
-                                                      @Param("start") LocalDateTime start,
-                                                      @Param("end") LocalDateTime end);
+    List<TotalDiarioDTO> buscaTotalDiarioPorLojaEPeriodo(@Param("nomeLoja") String nomeLoja,
+                                                         @Param("start") LocalDateTime start,
+                                                         @Param("end") LocalDateTime end);
 }
