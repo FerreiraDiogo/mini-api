@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import pro.sinatra.mini.application.ports.LojaService;
-import pro.sinatra.mini.infrastructure.mapper.InfraLojaMapper;
+import pro.sinatra.mini.infrastructure.mapper.LojaMapper;
 import pro.sinatra.mini.infrastructure.request.LojaRequest;
 import pro.sinatra.mini.infrastructure.response.LojaResponse;
 
@@ -22,7 +22,7 @@ import java.util.List;
 public class LojaController {
 
     private final LojaService lojaService;
-    private final InfraLojaMapper lojaMapper;
+    private final LojaMapper lojaMapper;
 
     @GetMapping
     public ResponseEntity<List<LojaResponse>> findAll() {

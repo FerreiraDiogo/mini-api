@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import pro.sinatra.mini.application.ports.PedidoService;
-import pro.sinatra.mini.infrastructure.mapper.InfraPedidoMapper;
+import pro.sinatra.mini.infrastructure.mapper.PedidoMapper;
 import pro.sinatra.mini.infrastructure.request.PedidoRequest;
 import pro.sinatra.mini.infrastructure.response.PedidoResponse;
 
@@ -22,7 +22,7 @@ import java.util.List;
 public class PedidoController {
 
     private final PedidoService pedidoService;
-    private final InfraPedidoMapper pedidoMapper;
+    private final PedidoMapper pedidoMapper;
 
     @GetMapping
     public ResponseEntity<List<PedidoResponse>> findAll() {

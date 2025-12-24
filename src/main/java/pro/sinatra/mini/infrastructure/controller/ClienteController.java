@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import pro.sinatra.mini.application.ports.ClienteService;
-import pro.sinatra.mini.infrastructure.mapper.InfraClienteMapper;
+import pro.sinatra.mini.infrastructure.mapper.ClienteMapper;
 import pro.sinatra.mini.infrastructure.request.ClienteRequest;
 import pro.sinatra.mini.infrastructure.response.ClienteResponse;
 
@@ -22,7 +22,7 @@ import java.util.List;
 public class ClienteController {
 
     private final ClienteService clienteService;
-    private final InfraClienteMapper mapper;
+    private final ClienteMapper mapper;
 
     @GetMapping
     public ResponseEntity<List<ClienteResponse>> findAll() {

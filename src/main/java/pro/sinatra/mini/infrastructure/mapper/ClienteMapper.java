@@ -1,13 +1,13 @@
 package pro.sinatra.mini.infrastructure.mapper;
 
 import org.mapstruct.Mapper;
-import pro.sinatra.mini.application.dto.ClienteDTO;
+import pro.sinatra.mini.domain.model.Cliente;
 import pro.sinatra.mini.infrastructure.request.ClienteRequest;
 import pro.sinatra.mini.infrastructure.response.ClienteResponse;
 
 @Mapper(componentModel = "spring")
-public interface InfraClienteMapper {
+public interface ClienteMapper {
 
-    ClienteDTO toClienteDTO(ClienteRequest cliente);
-    ClienteResponse toClienteResponse(ClienteDTO cliente);
+    Cliente toCliente(ClienteRequest cliente);
+    ClienteResponse toClienteResponse(Cliente cliente);
 }
