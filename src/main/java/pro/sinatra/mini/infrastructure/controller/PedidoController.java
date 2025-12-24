@@ -31,7 +31,7 @@ public class PedidoController {
 
     @GetMapping("/{id}")
     public ResponseEntity<PedidoResponse> findById(@PathVariable Long id) {
-        return ResponseEntity.ok(pedidoMapper.toPedidoResponse(pedidoService.findById(id)));
+        return ResponseEntity.ok(pedidoMapper.toPedidoResponse(pedidoService.findById(id).orElse(null)));
     }
 
     @PostMapping

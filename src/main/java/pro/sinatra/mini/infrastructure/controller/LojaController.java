@@ -9,9 +9,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import pro.sinatra.mini.application.dto.LojaDTO;
 import pro.sinatra.mini.application.ports.LojaService;
 import pro.sinatra.mini.infrastructure.mapper.InfraLojaMapper;
+import pro.sinatra.mini.infrastructure.request.LojaRequest;
 import pro.sinatra.mini.infrastructure.response.LojaResponse;
 
 import java.util.List;
@@ -31,12 +31,12 @@ public class LojaController {
 
     @GetMapping("/{id}")
     public ResponseEntity<LojaResponse> findById(@PathVariable Long id) {
-        return ResponseEntity.ok(lojaMapper.toLojaResponse(lojaService.findById(id)));
+        return ResponseEntity.ok(lojaMapper.toLojaResponse(lojaService.findById(id).orElse(null)));
     }
 
     @PostMapping
-    public ResponseEntity<LojaResponse> save(@RequestBody LojaDTO loja) {
-        return ResponseEntity.ok(lojaMapper.toLojaResponse(lojaService.save(loja)));
+    public ResponseEntity<LojaResponse> save(@RequestBody LojaRequest request) {
+        return ResponseEntity.ok(lojaMapper.toLojaResponse(lojaService.save(lojaMapper.toLoja(request))));
     }
 
     @DeleteMapping("/{id}")

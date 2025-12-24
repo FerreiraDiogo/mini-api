@@ -31,12 +31,12 @@ public class ClienteController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ClienteResponse> findById(@PathVariable Long id) {
-        return ResponseEntity.ok(mapper.toClienteResponse(clienteService.findById(id)));
+        return ResponseEntity.ok(mapper.toClienteResponse(clienteService.findById(id).orElse(null)));
     }
 
     @PostMapping
     public ResponseEntity<ClienteResponse> save(@RequestBody ClienteRequest request) {
-        return ResponseEntity.ok(mapper.toClienteResponse(clienteService.save(mapper.toClienteDTO(request))));
+        return ResponseEntity.ok(mapper.toClienteResponse(clienteService.save(mapper.toCliente(request))));
     }
 
     @DeleteMapping("/{id}")
