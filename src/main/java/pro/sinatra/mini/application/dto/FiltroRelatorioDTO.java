@@ -8,13 +8,13 @@ public record FiltroRelatorioDTO(
         String nomeLoja,
         Instant inicioPeriodo,
         Instant fimPeriodo,
-        ZoneId fusoHorario
+        String fusoHorario
 
 
 ) {
 
     public LocalDateTime obtemDataComFusoHorarioFornecido(Instant instante) {
-        return LocalDateTime.ofInstant(instante, this.fusoHorario);
+        return LocalDateTime.ofInstant(instante, ZoneId.of(fusoHorario));
     }
 
     public record SemFusoHorario( String nomeLoja,
