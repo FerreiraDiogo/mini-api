@@ -4,9 +4,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import pro.sinatra.mini.application.ports.PedidoService;
 import pro.sinatra.mini.application.ports.repository.PedidoRepositorioPort;
+import pro.sinatra.mini.application.dto.PaginationRequest;
+import pro.sinatra.mini.application.dto.PaginationResult;
 import pro.sinatra.mini.domain.model.Pedido;
 
-import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -16,8 +17,8 @@ public class PedidoServiceImpl implements PedidoService {
     private final PedidoRepositorioPort pedidoRepository;
 
     @Override
-    public List<Pedido> findAll() {
-        return pedidoRepository.findAll();
+    public PaginationResult<Pedido> findAll(PaginationRequest pagination) {
+        return pedidoRepository.findAll(pagination);
     }
 
     @Override

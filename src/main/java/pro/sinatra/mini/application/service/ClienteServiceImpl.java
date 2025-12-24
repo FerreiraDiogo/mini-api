@@ -4,9 +4,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import pro.sinatra.mini.application.ports.ClienteService;
 import pro.sinatra.mini.application.ports.repository.ClienteRepositorioPort;
+import pro.sinatra.mini.application.dto.PaginationRequest;
+import pro.sinatra.mini.application.dto.PaginationResult;
 import pro.sinatra.mini.domain.model.Cliente;
 
-import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -15,8 +16,9 @@ public class ClienteServiceImpl implements ClienteService {
 
     private final ClienteRepositorioPort clienteRepository;
 
-    public List<Cliente> findAll() {
-        return clienteRepository.findAll();
+
+    public PaginationResult<Cliente> findAll(PaginationRequest pagination) {
+        return clienteRepository.findAll(pagination);
     }
 
     public Optional<Cliente> findById(Long id) {

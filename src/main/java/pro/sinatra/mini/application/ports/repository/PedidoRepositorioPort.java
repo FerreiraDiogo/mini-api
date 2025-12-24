@@ -1,6 +1,8 @@
 package pro.sinatra.mini.application.ports.repository;
 
 import pro.sinatra.mini.application.dto.TotalDiarioDTO;
+import pro.sinatra.mini.application.dto.PaginationRequest;
+import pro.sinatra.mini.application.dto.PaginationResult;
 import pro.sinatra.mini.domain.model.Pedido;
 
 import java.time.LocalDateTime;
@@ -9,7 +11,7 @@ import java.util.Optional;
 
 public interface PedidoRepositorioPort {
 
-    List<Pedido> findAll();
+    PaginationResult<Pedido> findAll(PaginationRequest pagination);
 
     Optional<Pedido> findById(Long id);
 
