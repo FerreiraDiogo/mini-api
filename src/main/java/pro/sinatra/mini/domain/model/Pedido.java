@@ -1,5 +1,9 @@
-package pro.sinatra.mini.domain.entity;
+package pro.sinatra.mini.domain.model;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,8 +24,16 @@ public class Pedido {
     private String status;
     private BigDecimal total;
     private String metodoPagamento;
+
+    @ManyToOne
+    @JoinColumn(name = "loja_id")
     private Loja loja;
+
+    @ManyToOne
+    @JoinColumn(name = "cliente_id")
     private Cliente cliente;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "pedido")
     private List<ItemPedido> itens;
 
     // comportamentos e regras de negócio podem ser adicionados aqui
