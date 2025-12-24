@@ -22,5 +22,11 @@ public class Cliente {
     @JoinColumn(name = "loja_id")
     private Loja loja;
 
+    public Cliente(String nome, String email, Loja loja) {
+        this.nome = nome;
+        this.email = email;
+        this.loja = loja;
+    }
     //comportamentos e regras de negócio podem ser adicionados aqui
+
 }
